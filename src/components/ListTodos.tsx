@@ -1,25 +1,11 @@
 import { useState, useEffect } from "react";
-import EditTodo from "./EditTodo";
-import { Button } from "react-bootstrap";
 
 const ListTodos = () => {
-  const [todos, setTodos] = useState([]);
-
-  const deleteTodo = async (id) => {
-    try {
-      const deleteTodo = await fetch(`http://localhost:3000/todos/${id}`, {
-        method: "DELETE",
-      });
-
-      setTodos(todos.filter((todo) => todo.id !== id));
-    } catch (e: any) {
-      console.error(e.message);
-    }
-  };
+  const [todos, setTodos] = useState<string[]>([]);
 
   const getTodos = async () => {
     try {
-      const response = await fetch("http://localhost:3000/todos");
+      const response = await fetch("http://localhost:8080/endnote/onenote-list");
       const jsonData = await response.json();
       setTodos(jsonData);
     } catch (e: any) {
@@ -37,23 +23,13 @@ const ListTodos = () => {
         <thead>
           <tr>
             <th scope="col">Description</th>
-            <th scope="col">Delete</th>
-            <th scope="col">Edit</th>
           </tr>
         </thead>
 
         <tbody>
-          {todos.map((todo) => (
-            <tr key={todo.id}>
-              <td>{todo.description}</td>
-              <td>
-                <Button variant="danger" onClick={() => deleteTodo(todo.id)}>
-                  Delete
-                </Button>
-              </td>
-              <td>
-                <EditTodo />
-              </td>
+          {todos.map((todo, index) => (
+            <tr key={index}>
+              <td>{todo}</td>
             </tr>
           ))}
         </tbody>
